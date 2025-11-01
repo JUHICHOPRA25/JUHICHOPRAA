@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JUHI AI Chat</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+    }
+    header {
+      background-color: #ff69b4;
+      color: white;
+      padding: 10px 20px;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #f1f1f1;
+      padding: 10px;
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #333;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #ff69b4;
+    }
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .home-section {
+      text-align: center;
+    }
+    .home-section h1 {
+      color: #333;
+    }
+    .home-section p {
+      font-size: 18px;
+      color: #666;
+    }
+    .chat-section {
+      display: none;
+    }
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      height: 500px;
+    }
+    .chat-body {
+      flex-grow: 1;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      padding: 10px;
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    .chat-message {
+      margin: 5px 0;
+    }
+    .chat-message.bot {
+      text-align: left;
+      color: #ff69b4;
+    }
+    .chat-message.user {
+      text-align: right;
+      color: #007bff;
+    }
+    .chat-footer {
+      display: flex;
+      gap: 10px;
+    }
+    .chat-footer input {
+      flex-grow: 1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    .chat-footer button {
+      padding: 10px 15px;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .chat-footer button:hover {
+      background: #ff4e91;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>JUHI AI Chat</h1>
+  </header>
+  <nav>
+    <a href="#home" onclick="showSection('home-section')">Home</a>
+    <a href="#chat" onclick="showSection('chat-section')">Chat Assistant</a>
+  </nav>
+  <div class="container">
+    <!-- Home Section -->
+    <section id="home-section" class="home-section">
+      <h1>Welcome to JUHI AI Chat</h1>
+      <p>JUHI AI is here to make your life easier! Start chatting with our intelligent assistant now.</p>
+    </section>
+    <!-- Chat Section -->
+    <section id="chat-section" class="chat-section">
+      <h2>Chat Assistant</h2>
+      <div class="chat-container">
+        <div id="chatBody" class="chat-body">
+          <div class="chat-message bot">Hi there! I'm JUHI AI. How can I assist you today?</div>
+          <div class="chat-message user">What can you do?</div>
+          <div class="chat-message bot">I can help answer your questions, provide suggestions, and keep you company!</div>
+          <div class="chat-message user">Tell me a joke!</div>
+          <div class="chat-message bot">Sure! Why did the math book look sad? Because it had too many problems!</div>
+        </div>
+        <div class="chat-footer">
+          <input type="text" id="userInput" placeholder="Type your message here..." />
+          <button onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function showSection(sectionId) {
+      document.querySelector('.home-section').style.display = 'none';
+      document.querySelector('.chat-section').style.display = 'none';
+      document.getElementById(sectionId).style.display = 'block';
+    }
+
+    function sendMessage() {
+      const userInput = document.getElementById('userInput');
+      const chatBody = document.getElementById('chatBody');
+
+      const userMessage = userInput.value.trim();
+      if (!userMessage) return;
+
+      // Add user message to chat
+      const userDiv = document.createElement('div');
+      userDiv.className = 'chat-message user';
+      userDiv.textContent = userMessage;
+      chatBody.appendChild(userDiv);
+
+      // Simulate bot response
+      const botDiv = document.createElement('div');
+      botDiv.className = 'chat-message bot';
+      botDiv.textContent = getBotResponse(userMessage);
+      chatBody.appendChild(botDiv);
+
+      userInput.value = '';
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function getBotResponse(message) {
+      const responses = {
+        hello: 'Hello! How can I assist you today?',
+        help: 'Of course! Tell me what you need help with.',
+        joke: 'Why don’t scientists trust atoms? Because they make up everything!',
+        bye: 'Goodbye! Have a great day ahead!',
+        thanks: "You're welcome! Let me know if there's anything else I can do for you."
+      };
+
+      const lowerMessage = message.toLowerCase();
+      return responses[lowerMessage] || "I'm sorry, I didn't understand that. Can you please rephrase?";
+    }
+
+    // Show home section by default
+    showSection('home-section');
+  </script>
+</body>
+</html>
